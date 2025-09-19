@@ -1,4 +1,9 @@
 # Awesome File API
+REST API for file archiving.
+
+This project is part of a solution to the [Kaspersky Safeboard](https://safeboard.kaspersky.ru) internship selection process for C# developers.
+
+The other part (CLI client) is [here](https://github.com/bottomtext228/Awesome-File-Util).
 
 ## Структура API
 
