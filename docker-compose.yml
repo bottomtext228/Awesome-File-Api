@@ -1,0 +1,32 @@
+services:
+    api:
+        image: backend
+        build:
+            context: ./backend
+        environment:
+            ASPNETCORE_ENVIRONMENT: PRODUCTION
+            Files__FilesDirectory: /app/files
+            Files__ArchiveDirectory: /app/archives
+            Serilog__WriteTo__1__Args__connectionString: Host=postgres;Database=logs;Username=postgres;Password=postgres11
+        depends_on: 
+            db: 
+                condition: service_healthy
+        ports:
+            - "5179:8080"
+        volumes:          
+            - F:\\Users\\bottom_text\\Desktop\\intern-test-data\\Files:/app/files:ro # change this!
+            - F:\\Users\\bottom_text\\Desktop\\intern-test-data\\Archives:/app/archives # change this!
+        user: root
+    db:
+        image: postgres:17
+        environment:
+            - POSTGRES_DB=logs
+            - POSTGRES_USER=postgres
+            - POSTGRES_PASSWORD=postgres11
+        volumes:
+            - ./.containers/postgresql:/var/lib/postgresql/data # change this
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U postgres"]
+            interval: 5s
+            timeout: 5s
+            retries: 5
